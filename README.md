@@ -6,11 +6,17 @@ HUD **chỉ đọc gói tin mạng** của game (qua Npcap). Không gửi gì v�
 
 > Repo này chỉ chứa **bộ cài** và dữ liệu tự cập nhật, không có mã nguồn.
 
-## Bản mới nhất: 1.0.27 (24/11/2026)
+## Bản mới nhất: 1.0.28 (01/12/2026)
 
-**Khác bản 1.0.26** (nội dung này cũng hiện trong F9 > Phiên bản):
+**Khác bản 1.0.27** (nội dung này cũng hiện trong F9 > Phiên bản):
 
-- Sửa lỗi có lúc HUD báo **BỊ GIẾT khi con vẫn sống**, rồi bỏ qua mọi cú cắn sau đó.
+- Nhật ký cắn khi **đánh nhau đông người** đúng hơn: cú của con khác cắn cùng mục tiêu không còn tính cho bạn, cú thật của bạn không còn bị bỏ sót.
+- Không còn mất **cú kết liễu** khi bấm chuột thật nhanh.
+- Sửa lỗi mất hết damage lên một người chơi giữa trận.
+- Khi **đói / khát**: máu giảm đúng từng giây, nhật ký ghi 1 dòng mỗi 6 giây thay vì mỗi giây.
+- Bắt thêm các cú HẠ GỤC 1 CÚ bị sót; thanh Thể lực ở Prime không còn vượt 100%.
+
+**Bản 1.0.27**: sửa lỗi có lúc HUD báo BỊ GIẾT khi con vẫn sống, rồi bỏ qua mọi cú cắn sau đó.
 
 **Bản 1.0.26**: tiếng báo máu thấp (dưới 20% kêu nhỏ, dưới 10% kêu to hơn), tắt / bật ở F9.
 
@@ -36,7 +42,7 @@ HUD **chỉ đọc gói tin mạng** của game (qua Npcap). Không gửi gì v�
 
 **Bản 1.0.12**: bản đồ theo đúng bản game hiện tại (Gateway v0.21.7) vẽ lại bằng AI, nước ngọt xanh sáng; báo **ĐỔI CON** khi cất gara / đổi loài; % Growth tự tính khớp web hơn.
 
-**[Tải BengIsleHUD-Setup-1.0.27.exe](https://github.com/dathdlsinc/bengislehud-releases/releases/latest)**: vào trang Release, mục *Assets*. Đang dùng bản cài thì chỉ cần F9 > Phiên bản > "Cập nhật lên 1.0.27".
+**[Tải BengIsleHUD-Setup-1.0.28.exe](https://github.com/dathdlsinc/bengislehud-releases/releases/latest)**: vào trang Release, mục *Assets*. Đang dùng bản cài thì chỉ cần F9 > Phiên bản > "Cập nhật lên 1.0.28".
 
 ## Hình ảnh
 
@@ -146,6 +152,14 @@ Copy-Item -Force "$env:APPDATA\isle-hud\logs\isle-hud-$(Get-Date -Format yyyy-MM
 Gửi file `isle-hud-<ngày>.log` (log của hôm nay; từ bản 1.0.22 mỗi ngày 1 file, giờ VN) cho Beng, kèm mô tả: đang chơi loài gì, làm gì thì lỗi.
 
 ## Nhật ký phiên bản
+
+### 1.0.28 (01/12/2026)
+- Cỡ cú cắn của con bạn được tính theo Growth và máu hiện tại (máu dưới 50% thì cắn yếu dần, còn một nửa ở 10% máu): cú của con khác lên cùng mục tiêu bị loại, cú của bạn không còn bị bỏ vì "không đúng cỡ". Kiểm với nhật ký combat của SDVN đêm 30/11 (Allosaurus, 60 cú).
+- Giữ mọi lần bấm chuột: cú kết liễu giữa chuỗi bấm nhanh không còn ra "đã chết (không rõ ai giết)". Cú kết liễu lớn hơn hẳn cú cắn của bạn không tính cho bạn.
+- Sửa lỗi người chơi bị nhận nhầm là thú AI (mất hết damage lên người đó tới hết trận).
+- Đói / khát: máu của bạn đọc đúng từng giây; nhật ký gộp 1 dòng mỗi 6 giây ("Đói" / "Khát"). Máu của bạn lúc sắp chết cũng đọc đúng hơn.
+- Thêm dạng bản tin HẠ GỤC 1 CÚ (hươu, gà). Thể lực tối đa ở Prime = 1000.
+- Con mồi bạn chưa từng cắn bị giết gần đó: không báo gì.
 
 ### 1.0.27 (24/11/2026)
 - Bản tin giống bản tin chết khi con còn sống không còn bị báo BỊ GIẾT (chờ 8 giây xem chỉ số của con còn đổi không; bị cắn chết vẫn báo ngay).
