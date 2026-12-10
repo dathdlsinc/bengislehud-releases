@@ -6,13 +6,16 @@ HUD **chỉ đọc gói tin mạng** của game (qua Npcap). Không gửi gì v�
 
 > Repo này chỉ chứa **bộ cài** và dữ liệu tự cập nhật, không có mã nguồn.
 
-## Bản mới nhất: 1.0.29 (01/12/2026)
+## Bản mới nhất: 1.0.30 (10/12/2026)
 
-**Khác bản 1.0.28** (nội dung này cũng hiện trong F9 > Phiên bản):
+**Khác bản 1.0.29** (nội dung này cũng hiện trong F9 > Phiên bản):
 
-- **Sửa lỗi của 1.0.28**: cắn một người chơi mà có con khác cùng cắn (hoặc đồng đội đang đè nó) thì 1.0.28 có thể bỏ sót hết cú của bạn. Ai đang dùng 1.0.28 nên cập nhật.
-- Máu con mồi mất đều mỗi giây do đồng đội đè / con khác làm chảy máu không còn tính là cú cắn của bạn.
-- Nếu một bản mới bị rút lại, F9 > Phiên bản hiện nút "Quay về bản ...".
+- Tính đủ damage khi bạn **đè (pounce)** con mồi: mỗi giây một nhịp, ghi chữ "đè".
+- Sửa lỗi **nhận nhầm loài** khi bị giết rồi vào lại bằng loài khác (HUD vẫn ghi loài cũ, máu tối đa sai).
+- Bắt thêm cú cắn bị sót khi server gộp hai cú vào một lần báo.
+- Con thú AI bạn đang cắn dở mà chết thì tính là bạn hạ.
+
+**Bản 1.0.29**: sửa lỗi của 1.0.28 (bỏ sót cú cắn lên người chơi khi có con khác cùng cắn); máu con mồi mất do đồng đội đè không tính cho bạn; nút "Quay về bản ..." khi một bản bị rút lại.
 
 **Bản 1.0.28**: nhật ký cắn khi đánh nhau đông người đúng hơn; không còn mất cú kết liễu khi bấm chuột thật nhanh; sửa lỗi mất hết damage lên một người chơi giữa trận; đói / khát thì máu giảm đúng từng giây và nhật ký ghi 1 dòng mỗi 6 giây; thanh Thể lực ở Prime không còn vượt 100%.
 
@@ -42,7 +45,7 @@ HUD **chỉ đọc gói tin mạng** của game (qua Npcap). Không gửi gì v�
 
 **Bản 1.0.12**: bản đồ theo đúng bản game hiện tại (Gateway v0.21.7) vẽ lại bằng AI, nước ngọt xanh sáng; báo **ĐỔI CON** khi cất gara / đổi loài; % Growth tự tính khớp web hơn.
 
-**[Tải BengIsleHUD-Setup-1.0.29.exe](https://github.com/dathdlsinc/bengislehud-releases/releases/latest)**: vào trang Release, mục *Assets*. Đang dùng bản cài thì chỉ cần F9 > Phiên bản > "Cập nhật lên 1.0.29".
+**[Tải BengIsleHUD-Setup-1.0.30.exe](https://github.com/dathdlsinc/bengislehud-releases/releases/latest)**: vào trang Release, mục *Assets*. Đang dùng bản cài thì chỉ cần F9 > Phiên bản > "Cập nhật lên 1.0.30".
 
 ## Hình ảnh
 
@@ -152,6 +155,12 @@ Copy-Item -Force "$env:APPDATA\isle-hud\logs\isle-hud-$(Get-Date -Format yyyy-MM
 Gửi file `isle-hud-<ngày>.log` (log của hôm nay; từ bản 1.0.22 mỗi ngày 1 file, giờ VN) cho Beng, kèm mô tả: đang chơi loài gì, làm gì thì lỗi.
 
 ## Nhật ký phiên bản
+
+### 1.0.30 (10/12/2026)
+- Đè (pounce): sau cú vồ, các nhịp mất máu đều nhau mỗi giây trên con mồi được tính cho bạn tới khi bạn nhả (kiểm trên 4 lần đè đêm 08/12 và 28/11; nhật ký của server không ghi pounce nên không đối chiếu được với server). Nhịp do đồng đội đè không tính.
+- Loài "giống con trước" (khi spawn mà server không gửi loạt ability) giờ chỉ là đoán: trang server báo loài khác ở đúng % Growth thì lấy theo trang; máu tối đa lệch quá 30% so với loài đoán thì bỏ tên loài và không học sai số tối đa. Lỗi gặp đêm 08/12 (Allosaurus chết, vào lại Carnotaurus).
+- Hai cú cắn khác phần (3/4 + 1 cú) gộp trong một lần báo được nhận là của bạn khi vừa bấm chuột; cú gộp không còn bị học thành "cỡ cú cắn" mới.
+- Thú AI chết trong 10 giây sau cú cắn của bạn và khớp lần bấm: tính là bạn hạ dù lượng máu cuối HUD thấy lớn hơn một cú cắn.
 
 ### 1.0.29 (01/12/2026)
 - Sửa lỗi của 1.0.28: cú cắn lên người chơi nhỏ hơn cú cắn thường theo hệ số riêng của từng loài (Carnotaurus khoảng 0,81, Pachycephalosaurus khoảng 0,40); 1.0.28 coi các cú đó là "không đúng cỡ" và bỏ hết khi mục tiêu đang bị con khác cắn. Giờ HUD học hệ số của từng mục tiêu. Kiểm lại với trận đêm 28/11 (đồng đội đè Carnotaurus): 6 cú khớp nhật ký của SDVN.
